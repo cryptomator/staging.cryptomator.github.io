@@ -1,0 +1,1 @@
+import{r as e}from"./download.BJvDzp7D.js";import{t}from"./tabs.kLlxFlFJ.js";t(document.querySelector(`[data-download-tabs]`),e);

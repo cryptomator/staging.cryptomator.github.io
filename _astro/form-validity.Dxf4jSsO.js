@@ -1,0 +1,1 @@
+function e(e,t){e?.querySelectorAll(`input, select, textarea, button`).forEach(e=>e.classList.add(`show-invalid`)),t(`Please fill in all required fields.`)}function t(t,n){return t?.checkValidity()?!0:(e(t,n),!1)}function n(e){e.target.classList.add(`show-invalid`)}export{n,e as r,t};

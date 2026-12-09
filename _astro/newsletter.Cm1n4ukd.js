@@ -1,0 +1,1 @@
+import{i as e}from"./api.CcJfXz-e.js";function t({apiBaseUrl:t,email:n,listId:r,captcha:i}){return e(`${t}/connect/newsletter/subscribe`,{email:n,listIds:[r],captcha:i})}export{t};

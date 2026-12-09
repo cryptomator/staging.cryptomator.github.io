@@ -1,0 +1,1 @@
+import{n as e,t}from"./download.BJvDzp7D.js";for(let n of document.querySelectorAll(`[data-arch-detect]`)){let r=n.dataset.archDetect===`mac`?e():t();n.querySelectorAll(`[data-arch-show]`).forEach(e=>e.hidden=!e.dataset.archShow.split(` `).includes(r))}

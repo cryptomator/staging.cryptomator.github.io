@@ -1,0 +1,1 @@
+import"./disclosure.CED9sMSH.js";document.querySelector(`[data-auto-download]`)?.click();
