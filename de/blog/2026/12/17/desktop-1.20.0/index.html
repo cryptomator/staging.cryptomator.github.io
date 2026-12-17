@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8"><meta http-equiv="content-security-policy" content="default-src 'none';connect-src 'self' https://umami.skymatic.de/ https://api.stripe.com/ https://api.staging.cryptomator.org https://sandbox-api.paddle.com;img-src 'self' data: https://static.cryptomator.org/ https://*.paddle.com/ https://paddle.s3.amazonaws.com/ https://avatars.githubusercontent.com/;font-src 'self';media-src https://static.cryptomator.org/;frame-src https://community.cryptomator.org/ https://js.stripe.com/ https://*.js.stripe.com/ https://hooks.stripe.com/ https://*.paddle.com/ https://www.google.com/;base-uri 'self';form-action 'self' https://www.paypal.com/ https://www.coinpayments.net/;upgrade-insecure-requests; script-src 'self' https://umami.skymatic.de/ https://community.cryptomator.org/ https://js.stripe.com/ https://*.js.stripe.com/ https://*.paddle.com/ https://www.google.com/ https://www.gstatic.com/ 'sha384-zAGbzK2fCcBvGxry+EfyGd8E9QjnGKBKZ2tiO2xGH7qcCbmk9klgb8WwdVQMppwT' 'sha384-+KmL4dG58+QzDHsac+8SPLdppjd/v4e3v+ygqRAYX9i5UcRD0Zg75Zv4wHjSApkv' 'sha384-mivy/sg1sJcDgiZ0++jjACdd+QjNtY/XmTfK3tKmpYzZRcAHda3A3eKFlElkhkGZ' 'sha384-IOrjh9TrPsNzAZ1HUT9w6hYFTvj0OtOBXru++RiB+1axPPHbHwBjZbIm7VyL2ZaN' 'sha384-dDPZU3CG1MdviOpG//VxMQXvJAzErRhSvy28h9KqVgYSFlFWqiEH8ytwW2KnwXWP' 'sha384-Q4tTHLtffYlcidCBm9rRfZSu6q9d6u3U5MjEVJ665OpAxakafZxbzlWHTwIM3zF4' 'sha384-bep7vBwkiWx8sGyp5akyVnzXepH2L997vVIXxUMwRb/9rLy/vClWIi/npoU3jgFn'; style-src 'self' 'unsafe-inline' https://*.paddle.com/ ;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Cryptomator 1.20.0 bringt FSKit und Windows-Auto-Updates</title>
+    
+    <link rel="preload" fetchpriority="low" as="image" href="/img/logo.svg" type="image/svg+xml">
+    <link rel="preload" fetchpriority="low" href="/_astro/fa-brands-400.B3sGO16q.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" fetchpriority="low" href="/_astro/fa-solid-900.CP5z5Bdn.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <meta property="og:url" content="https://staging.cryptomator.org/de/blog/2026/12/17/desktop-1.20.0/">
+    <meta property="og:site_name" content="Cryptomator">
+    
+        <meta name="description" content="Cryptomator 1.20.0 bringt experimentelle FSKit-Unterstützung für macOS, automatische Updates für Windows, ein zuverlässigeres CryptoFS auf allen Desktop-Plattformen sowie Sicherheitsfixes und Post-Quanten-TLS.">
+        <meta name="fediverse:creator" content="@cryptomator@mastodon.online">
+        <meta property="og:title" content="Cryptomator 1.20.0 bringt FSKit und Windows-Auto-Updates">
+        <meta property="og:type" content="article">
+        <meta property="og:description" content="Cryptomator 1.20.0 bringt experimentelle FSKit-Unterstützung für macOS, automatische Updates für Windows, ein zuverlässigeres CryptoFS auf allen Desktop-Plattformen sowie Sicherheitsfixes und Post-Quanten-TLS.">
+        <meta property="article:author" content="Cryptobot">
+        <meta property="article:published_time" content="2026-12-17">
+        <meta property="article:tag" content="cryptomator"><meta property="article:tag" content="desktop">
+    
+        <meta property="og:image" content="https://staging.cryptomator.org/img/blog/desktop-1.20.0.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="675">
+      
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="apple-itunes-app" content="app-id=1560822163">
+    <link integrity="sha384-6hdAfuzJL0scy8S5EEqy6pGhpgqGWz280nzn0YAZgiXBQwzNdELWkG3Xg6TAp8+N" rel="stylesheet" href="/_astro/main.DeFH9APD.css">
+    
+    <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/de/feed.xml">
+    <link rel="canonical" href="https://staging.cryptomator.org/de/blog/2026/12/17/desktop-1.20.0/">
+    
+      <link rel="alternate" hreflang="en-US" href="https://staging.cryptomator.org/blog/2026/12/17/desktop-1.20.0/">
+      <link rel="alternate" hreflang="x-default" href="https://staging.cryptomator.org/blog/2026/12/17/desktop-1.20.0/">
+      <link rel="alternate" hreflang="de-DE" href="https://staging.cryptomator.org/de/blog/2026/12/17/desktop-1.20.0/">
+      
+    <meta name="robots" content="noindex">
+  </head>
+  <body class="bg-dark font-body text-gray-900" data-lang="de" data-api-base-url="https://api.staging.cryptomator.org">
+    <nav class="max-h-screen w-full text-primary fixed bg-white z-50 shadow-sm">
+  <div class="nav-promo-strip w-full bg-primary p-0.5 text-center text-sm text-white">
+      <p>🎄 Dezember-Sale: 50 %* Rabatt auf Cryptomator – Bis&nbsp;zum&nbsp;31.&nbsp;Dezember!&nbsp;<a class="whitespace-nowrap font-bold" href="/de/blog/2026/12/01/december-sale-2026/">Mehr erfahren&nbsp;<span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+  <div class="flex w-full items-stretch justify-between lg:px-8">
+    
+    <div class="flex items-stretch">
+      
+      <button type="button" class="group self-center border lg:hidden border-primary mx-2 rounded-sm px-2 py-1" aria-label="Toggle Navigation" aria-controls="mobile-nav" aria-expanded="false" data-nav-toggle>
+        <i class="fa-solid fa-times hidden group-aria-expanded:inline-block"></i>
+        <i class="fa-solid fa-bars group-aria-expanded:hidden"></i>
+      </button>
+
+      <a class="flex items-center p-2 hover:no-underline lg:mr-2" href="/de/">
+        <img src="/img/logo.svg" class="aspect-1110/942 h-8" alt="">
+        <span class="sr-only md:not-sr-only md:ml-2 font-headline font-bold ml-2 pb-px">CRYPTOMATOR</span>
+      </a>
+
+      <ul class="m-0 hidden list-none items-stretch lg:flex">
+        <li class="mx-2 flex items-center border-b-2 border-transparent" data-dropdown>
+              <button class="p-2 whitespace-nowrap" aria-expanded="false" data-dropdown-toggle>
+                <span>Produkte</span>
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+              <div class="absolute">
+                <ul class="absolute z-50 mt-6 rounded-sm bg-white py-2 whitespace-nowrap shadow-md" hidden data-dropdown-menu>
+                  <li>
+                          <a href="/de/for-individuals/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-for-individuals">
+                            <span>Cryptomator</span>
+                            <span class="inline-flex px-2 py-1 rounded-full text-xs font-medium tracking-wide uppercase bg-primary-l2 text-dark ml-2">Für Einzelnutzer</span>
+                          </a>
+                        </li><li>
+                          <a href="/de/for-teams/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-for-teams">
+                            <span>Cryptomator Hub</span>
+                            <span class="inline-flex px-2 py-1 rounded-full text-xs font-medium tracking-wide uppercase bg-primary-l2 text-dark ml-2">Für Teams</span>
+                          </a>
+                        </li><li>
+                        <hr class="my-2 border-gray-200">
+                      </li><li>
+                          <a href="/de/downloads/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-downloads">
+                            <span>Downloads</span>
+                            
+                          </a>
+                        </li>
+                </ul>
+              </div>
+            </li><li class="mx-2 flex items-center border-b-2 border-transparent" data-dropdown>
+                <button class="p-2 whitespace-nowrap" aria-expanded="false" data-dropdown-toggle>
+                  <span>Lösungen</span>
+                  <i class="fa-solid fa-chevron-down text-xs"></i>
+                </button>
+                <div class="absolute">
+                  <ul class="absolute z-50 mt-6 rounded-sm bg-white py-2 whitespace-nowrap shadow-md" hidden data-dropdown-menu>
+                    <li>
+                      <a href="/de/solutions/health-care/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-health-care">
+                        <span>Gesundheitswesen</span>
+                      </a>
+                    </li><li>
+                      <a href="/de/solutions/legal/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-legal">
+                        <span>Recht</span>
+                      </a>
+                    </li><li>
+                      <a href="/de/solutions/human-resources/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-human-resources">
+                        <span>Personalwesen</span>
+                      </a>
+                    </li><li>
+                      <a href="/de/solutions/education/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-education">
+                        <span>Bildung</span>
+                      </a>
+                    </li><li>
+                      <a href="/de/solutions/ngos/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-ngos">
+                        <span>NGOs</span>
+                      </a>
+                    </li><li>
+                      <a href="/de/solutions/works-councils/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-works-councils">
+                        <span>Betriebsräte</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </li><li class="mx-2 flex items-center border-b-2 border-transparent hover:border-primary">
+              <a class="p-2 hover:no-underline" href="/de/pricing/" data-umami-event="nav-pricing">
+                Preise
+              </a>
+            </li><li class="mx-2 flex items-center border-b-2 border-transparent" data-dropdown>
+              <button class="p-2 whitespace-nowrap" aria-expanded="false" data-dropdown-toggle>
+                <span>Unterstütze uns</span>
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+              <div class="absolute">
+                <ul class="absolute z-50 mt-6 rounded-sm bg-white py-2 whitespace-nowrap shadow-md" hidden data-dropdown-menu>
+                  <li>
+                          <a href="/de/supporter-cert/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-supporter-cert">
+                            <span>Supporter-Zertifikat</span>
+                            
+                          </a>
+                        </li><li>
+                          <a href="/de/donate/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-donate">
+                            <span>Spenden</span>
+                            
+                          </a>
+                        </li><li>
+                          <a href="/de/sponsors/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-sponsors">
+                            <span>Sponsoren</span>
+                            
+                          </a>
+                        </li>
+                </ul>
+              </div>
+            </li><li class="mx-2 flex items-center border-b-2 border-transparent" data-dropdown>
+              <button class="p-2 whitespace-nowrap" aria-expanded="false" data-dropdown-toggle>
+                <span>Ressourcen</span>
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </button>
+              <div class="absolute">
+                <ul class="absolute z-50 mt-6 rounded-sm bg-white py-2 whitespace-nowrap shadow-md" hidden data-dropdown-menu>
+                  <li>
+                          <a href="/de/blog/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-blog">
+                            <span>Blog</span>
+                            
+                          </a>
+                        </li><li>
+                          <a href="/de/guides/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-guides">
+                            <span>Leitfäden</span>
+                            
+                          </a>
+                        </li><li>
+                          <a href="/de/comparisons/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-comparisons">
+                            <span>Vergleiche</span>
+                            
+                          </a>
+                        </li><li>
+                          <a href="/de/compliance/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-compliance">
+                            <span>Compliance</span>
+                            
+                          </a>
+                        </li><li>
+                          <a href="/de/white-papers/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-white-papers">
+                            <span>Whitepaper</span>
+                            
+                          </a>
+                        </li><li>
+                        <hr class="my-2 border-gray-200">
+                      </li><li>
+                          <a href="/de/success-stories/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-success-stories">
+                            <span>Erfolgsgeschichten</span>
+                            
+                          </a>
+                        </li><li>
+                          <a href="/de/coop/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-coop">
+                            <span>Kooperationen</span>
+                            
+                          </a>
+                        </li><li>
+                          <a href="/de/enterprise/" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-enterprise">
+                            <span>Enterprise</span>
+                            
+                          </a>
+                        </li><li>
+                        <hr class="my-2 border-gray-200">
+                      </li><li>
+                        <a href="https://docs.cryptomator.org/" target="_blank" rel="noopener" class="flex items-center px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-docs">
+                          <span>Docs</span>
+                          <i class="fa-solid fa-external-link ml-2"></i>
+                        </a>
+                      </li>
+                </ul>
+              </div>
+            </li>
+      </ul>
+    </div>
+
+    <div class="flex items-stretch">
+      <ul class="m-0 hidden list-none items-stretch lg:flex">
+        <li class="mx-2 flex items-center">
+          <a class="flex items-center hover:no-underline" href="https://github.com/cryptomator" target="_blank" rel="noopener" data-umami-event="nav-github">
+            <i class="fa-brands fa-github mr-1 text-2xl" aria-label="GitHub"></i>
+            <span data-global="githubStargazers"></span>
+          </a>
+        </li>
+      </ul>
+
+      <ul class="m-0 flex list-none items-stretch">
+        <li class="mx-2 flex items-center">
+          <a href="/de/#get-started" role="button" class="btn btn-primary self-center py-1" data-umami-event="nav-cta">Jetzt loslegen</a>
+        </li>
+      </ul>
+
+      <ul class="m-0 hidden list-none items-stretch lg:flex">
+        <li class="m-3 flex items-center border-l border-primary"></li>
+        <li class="mx-2 flex items-center" data-dropdown>
+          <button class="p-2 whitespace-nowrap" aria-expanded="false" data-dropdown-toggle>
+            <span>DE</span>
+            <i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+          <div class="relative">
+            <ul class="absolute right-0 z-50 mt-6 w-48 rounded-sm bg-white py-2 shadow-md" hidden data-dropdown-menu>
+              <li>
+                <a href="/blog/2026/12/17/desktop-1.20.0/" lang="en" data-keep-search class="block px-4 py-2 text-gray-800 hover:bg-secondary hover:text-white hover:no-underline" data-umami-event="nav-lang-en">English</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <div id="mobile-nav" hidden class="lg:hidden max-h-[calc(100vh-72px)] overflow-y-auto">
+    
+          <div class="p-2 text-xs font-bold tracking-wide text-gray-500 uppercase">
+            Produkte
+          </div>
+          <a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/for-individuals/" data-umami-event="nav-for-individuals">
+                  <span>Cryptomator</span>
+                  <span class="inline-flex px-2 py-1 rounded-full text-xs font-medium tracking-wide uppercase bg-primary-l2 text-dark ml-2">Für Einzelnutzer</span>
+                </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/for-teams/" data-umami-event="nav-for-teams">
+                  <span>Cryptomator Hub</span>
+                  <span class="inline-flex px-2 py-1 rounded-full text-xs font-medium tracking-wide uppercase bg-primary-l2 text-dark ml-2">Für Teams</span>
+                </a><hr class="my-2 border-primary"><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/downloads/" data-umami-event="nav-downloads">
+                  <span>Downloads</span>
+                  
+                </a><hr class="my-2 border-primary">
+        
+            <div class="p-2 text-xs font-bold tracking-wide text-gray-500 uppercase">
+              Lösungen
+            </div>
+            <a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/solutions/health-care/" data-umami-event="nav-health-care">
+              <span>Gesundheitswesen</span>
+            </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/solutions/legal/" data-umami-event="nav-legal">
+              <span>Recht</span>
+            </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/solutions/human-resources/" data-umami-event="nav-human-resources">
+              <span>Personalwesen</span>
+            </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/solutions/education/" data-umami-event="nav-education">
+              <span>Bildung</span>
+            </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/solutions/ngos/" data-umami-event="nav-ngos">
+              <span>NGOs</span>
+            </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/solutions/works-councils/" data-umami-event="nav-works-councils">
+              <span>Betriebsräte</span>
+            </a><hr class="my-2 border-primary">
+          
+          <a class="mx-2 block py-2 hover:text-secondary hover:no-underline" href="/de/pricing/" data-umami-event="nav-pricing">
+            Preise
+          </a>
+          <hr class="my-2 border-primary">
+        
+          <div class="p-2 text-xs font-bold tracking-wide text-gray-500 uppercase">
+            Unterstütze uns
+          </div>
+          <a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/supporter-cert/" data-umami-event="nav-supporter-cert">
+                  <span>Supporter-Zertifikat</span>
+                  
+                </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/donate/" data-umami-event="nav-donate">
+                  <span>Spenden</span>
+                  
+                </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/sponsors/" data-umami-event="nav-sponsors">
+                  <span>Sponsoren</span>
+                  
+                </a><hr class="my-2 border-primary">
+        
+          <div class="p-2 text-xs font-bold tracking-wide text-gray-500 uppercase">
+            Ressourcen
+          </div>
+          <a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/blog/" data-umami-event="nav-blog">
+                  <span>Blog</span>
+                  
+                </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/guides/" data-umami-event="nav-guides">
+                  <span>Leitfäden</span>
+                  
+                </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/comparisons/" data-umami-event="nav-comparisons">
+                  <span>Vergleiche</span>
+                  
+                </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/compliance/" data-umami-event="nav-compliance">
+                  <span>Compliance</span>
+                  
+                </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/white-papers/" data-umami-event="nav-white-papers">
+                  <span>Whitepaper</span>
+                  
+                </a><hr class="my-2 border-primary"><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/success-stories/" data-umami-event="nav-success-stories">
+                  <span>Erfolgsgeschichten</span>
+                  
+                </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/coop/" data-umami-event="nav-coop">
+                  <span>Kooperationen</span>
+                  
+                </a><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="/de/enterprise/" data-umami-event="nav-enterprise">
+                  <span>Enterprise</span>
+                  
+                </a><hr class="my-2 border-primary"><a class="flex items-center py-2 mx-2 hover:text-secondary hover:no-underline" href="https://docs.cryptomator.org/" target="_blank" rel="noopener" data-umami-event="nav-docs">
+                <span>Docs</span>
+                <i class="fa-solid fa-external-link ml-2"></i>
+              </a><hr class="my-2 border-primary">
+        
+
+    <div class="p-2 text-xs font-bold tracking-wide text-gray-500 uppercase"><i class="fa-solid fa-globe"></i> DE</div>
+    <div class="mt-1">
+      <a href="/blog/2026/12/17/desktop-1.20.0/" lang="en" data-keep-search class="block px-2 py-1 hover:text-secondary hover:no-underline" data-umami-event="nav-lang-en">English</a>
+    </div>
+
+    <hr class="my-2 border-primary">
+
+    <a class="block p-2 hover:text-secondary hover:no-underline" href="https://github.com/cryptomator" target="_blank" rel="noopener" data-umami-event="nav-github">
+      <i class="fa-brands fa-github"></i>
+      <span>Cryptomator auf GitHub</span>
+    </a>
+  </div>
+</nav>
+    
+    <div class="bg-gray-100 min-h-[80vh] pt-24 md:pt-18">
+      
+  <div class="container-prose py-12">
+    <article class="mb-12">
+      <header class="mb-6">
+        <h1 class="font-h1 mb-4"><a class="text-link" href="/de/blog/">Blog</a> / Cryptomator 1.20.0 bringt FSKit und Windows-Auto-Updates</h1>
+        <div class="mb-4 flex items-center">
+          
+          <span><a class="text-link" href="/de/blog/2026/12/17/desktop-1.20.0/">2026-12-17</a></span>
+        </div>
+        
+      </header>
+
+      <hr class="my-8">
+
+      <div class="prose prose-sm max-w-none md:prose md:max-w-none">
+        <p>Cryptomator 1.20.0 ist da! Dieses Release bringt <strong>experimentelle FSKit-Unterstützung für macOS</strong>, einen <strong>integrierten Auto-Updater für Windows</strong> und ein <strong>zuverlässigeres CryptoFS</strong> auf allen Desktop-Plattformen.</p>
+<p>Außerdem haben wir viel Zeit unter der Haube verbracht und Sicherheit, Stabilität und Zuverlässigkeit von Cryptomator weiter verbessert. Werfen wir einen genaueren Blick auf die Neuerungen!</p>
+<figure class="text-center">
+  <img class="inline-block rounded-sm" src="/img/blog/desktop-1.20.0.png" alt="Cryptomator 1.20.0">
+</figure>
+<h2 id="macos-trifft-fskit">macOS trifft FSKit</h2>
+<p>Damit ein Tresor auf dem Mac als Laufwerk im Finder erscheint, war bisher meist zusätzliche Software nötig.</p>
+<p>Um Tresore als virtuelle Laufwerke einzubinden, wurde in der Regel <strong>macFUSE</strong> oder <strong>FUSE-T</strong> benötigt. Je nach Setup bedeutete das, zusätzliche Treiber zu installieren, Kernel-Erweiterungen zu genehmigen, den Mac neu zu starten oder sogar Sicherheitseinstellungen im Wiederherstellungsmodus anzupassen.</p>
+<p>Version 1.20.0 bringt eine Alternative, die das Ganze deutlich einfacher macht.</p>
+<p><strong>FSKit</strong> ist Apples eigenes Framework, um Dateisysteme in macOS zu integrieren. Auf Basis dieser Technologie stellt Cryptomator die nötige Funktionalität jetzt direkt über eine <strong>integrierte App-Erweiterung</strong> bereit.</p>
+<h3 id="fskit-im-überblick">FSKit im Überblick</h3>
+<ul>
+<li><strong>Keine zusätzliche Software nötig.</strong> Alles Erforderliche ist bereits in Cryptomator enthalten.</li>
+<li><strong>Einfachere Einrichtung.</strong> Keine Kernel-Erweiterungen, kein Wiederherstellungsmodus und kein Neustart.</li>
+<li><strong>Weniger Abhängigkeiten.</strong> Keine Abhängigkeit mehr von Treibern Dritter und deren Kompatibilität mit neuen macOS-Versionen.</li>
+<li><strong>Schnellerer Zugriff auf große Dateien.</strong> In unseren Tests war das Lesen großer Dateien mit FSKit schneller als mit macFUSE.</li>
+</ul>
+<p>Sobald ein Tresor entsperrt ist, erscheinen die Dateien wie gewohnt im Finder.</p>
+<h3 id="erste-schritte">Erste Schritte</h3>
+<p>FSKit ist derzeit als <strong>experimentelle Opt-in-Funktion</strong> ab <strong>macOS 27</strong> auf Macs mit <strong>Apple Silicon</strong> verfügbar.</p>
+<p>Zum Aktivieren wird FSKit in den Einstellungen von Cryptomator als Volume-Typ ausgewählt. Anschließend fordert macOS dazu auf, die Erweiterung in den Systemeinstellungen zu aktivieren. Dieser Schritt ist nur einmal nötig.</p>
+<figure class="text-center">
+  <img class="inline-block rounded-sm" src="/img/blog/desktop-1.20.0-fskit.png" alt="FSKit als Volume-Typ in den Einstellungen von Cryptomator auswählen">
+</figure>
+<p>Ein paar Einschränkungen gibt es noch. Vor allem die Arbeit mit sehr vielen kleinen Dateien kann derzeit langsamer sein als mit macFUSE.</p>
+<p>macFUSE und FUSE-T werden weiterhin vollständig unterstützt. Für bestehende Setups, Intel-Macs und ältere macOS-Versionen ändert sich also nichts.</p>
+<h2 id="automatische-updates-unter-windows">Automatische Updates unter Windows</h2>
+<p>Regelmäßige Updates sind einer der einfachsten Wege, von den neuesten Sicherheitsverbesserungen, Fehlerbehebungen und Funktionen zu profitieren. Bisher war für ein Update von Cryptomator unter Windows allerdings jedes Mal ein Abstecher auf unsere Website nötig.</p>
+<p>Cryptomator hat zwar über neue Versionen informiert, der aktuelle Installer musste aber manuell heruntergeladen und ausgeführt werden.</p>
+<p>Damit ist jetzt Schluss. Version 1.20.0 bringt einen <strong>integrierten Auto-Updater für Windows</strong>, der sich um den Update-Prozess kümmert. So bleibt Cryptomator ganz einfach auf dem neuesten Stand. Ob ein Update installiert wird, entscheidet aber weiterhin jede und jeder selbst.</p>
+<p>Und ja, vielleicht ist 1.20.0 die letzte Version, für die der Windows-Installer noch manuell heruntergeladen werden muss. 😉</p>
+<h2 id="neuere-versionen-bleiben-erhalten">Neuere Versionen bleiben erhalten</h2>
+<p>Wer auf mehreren Geräten oder im Team mit denselben Dateien arbeitet, kennt das Problem. Eine Datei wurde an anderer Stelle geändert, und beim Speichern geht diese Änderung verloren.</p>
+<p>Mit solchen <strong>konkurrierenden Änderungen</strong> geht Cryptomator jetzt besser um. Wurde eine Datei zwischenzeitlich verändert, etwa durch die Cloud-Synchronisation oder auf einem anderen Gerät, überschreibt Cryptomator die neuere Version nicht mehr. Stattdessen erscheint ein Hinweis, dass die Änderungen nicht gespeichert werden konnten.</p>
+<p>So bleibt die neuere Version erhalten, und nichts geht unbemerkt verloren.</p>
+<h2 id="mehr-sicherheit-und-stabilität">Mehr Sicherheit und Stabilität</h2>
+<p>Einige der wichtigsten Änderungen in Version 1.20.0 fallen im Idealfall gar nicht auf und machen Cryptomator trotzdem zuverlässiger und sicherer.</p>
+<p>Bei der Arbeit an der FSKit-Integration haben wir mehrere Fehler in <strong>CryptoFS</strong> entdeckt, unserer Implementierung eines verschlüsselten Dateisystems. In Randfällen konnten diese Fehler bei der Arbeit im Tresor, etwa beim Schreiben oder Verschieben von Dateien, zu unerwartetem Verhalten führen.</p>
+<p>Die gute Nachricht: Wir haben alle Fehler behoben. Die noch bessere: Dabei haben wir auch die Zuverlässigkeit und <strong>Schreibgeschwindigkeit</strong> von CryptoFS verbessert. Da CryptoFS auf allen unseren Desktop-Plattformen zum Einsatz kommt, profitieren Windows, macOS und Linux gleichermaßen davon.</p>
+<p>Auf der Sicherheitsseite haben wir eine Reihe <strong>möglicher Schwachstellen</strong> in der Anwendung und den zugrunde liegenden Bibliotheken behoben. Die Fixes verhindern unter anderem, dass ungewollt andere Anwendungen ausgeführt werden, sichern die Software-Lieferkette ab und stellen sicher, dass kein Schlüsselmaterial in die Logdatei gelangt. Außerdem haben wir die verwendeten Bibliotheken sowie die mitgelieferte Java-Laufzeitumgebung aktualisiert, um die neuesten Sicherheitsfixes einzubinden.</p>
+<p>Mit dem Update auf <strong>JDK 27</strong> unterstützt Cryptomator jetzt auch <strong>hybriden Post-Quanten-Schlüsselaustausch</strong> für TLS-1.3-Verbindungen zu Servern, die ihn unterstützen, etwa Cryptomator Hub. Das schützt die Kommunikation vor sogenannten „Harvest now, decrypt later“-Angriffen durch künftige Quantencomputer.</p>
+<p>Ein großes Dankeschön an alle, die Probleme gemeldet, ihre Erkenntnisse geteilt und so zur Sicherheit von Cryptomator beigetragen haben. Ebenso danken wir allen, die an unserem Betatest teilgenommen und wertvolles Feedback gegeben haben. Diese Beiträge machen Cryptomator für alle sicherer und zuverlässiger. 💚</p>
+<h2 id="cryptomator-1200-herunterladen">Cryptomator 1.20.0 herunterladen</h2>
+<p>Cryptomator 1.20.0 ist ab sofort für Windows, macOS und Linux verfügbar. Wie immer empfehlen wir, auf die neueste Version zu aktualisieren, um von allen Sicherheitsverbesserungen, Fehlerbehebungen und neuen Funktionen zu profitieren.</p>
+<p>👉 <a href="/de/downloads/">Cryptomator 1.20.0 herunterladen</a></p>
+<p>Die vollständige Liste aller Änderungen findet sich in unseren <a href="https://github.com/cryptomator/cryptomator/releases/tag/1.20.0">Release Notes auf GitHub</a>.</p>
+<p>Viel Spaß beim Verschlüsseln! 🔐</p>
+      </div>
+    </article>
+
+    <div id="discourse-comments"></div>
+  </div>
+  
+    </div>
+    <footer class="border-t-2 border-secondary pt-8 pb-16">
+  <section class="container grid grid-cols-2 gap-x-6 gap-y-8 leading-loose font-light text-white md:grid-cols-3 lg:grid-cols-5">
+    <div>
+      <h4 class="mb-2 block text-xs font-bold tracking-wide text-gray-400 uppercase">Cryptomator</h4>
+      <ul class="m-0 list-none">
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="/de/downloads/" data-umami-event="footer-downloads">Downloads</a>
+        </li>
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="https://cryptomator.redbubble.com/" target="_blank" rel="noopener" data-umami-event="footer-merchandise">Merchandise</a>
+        </li>
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="/de/presskit/" data-umami-event="footer-presskit">Pressemappe</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="mb-2 block text-xs font-bold tracking-wide text-gray-400 uppercase">Etwas beitragen</h4>
+      <ul class="m-0 list-none">
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="https://github.com/cryptomator" target="_blank" rel="noopener" data-umami-event="footer-github">GitHub</a>
+        </li>
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="/de/donate/" data-umami-event="footer-donate">Spenden</a>
+        </li>
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="https://translate.cryptomator.org/" target="_blank" rel="noopener" data-umami-event="footer-translate">Übersetzen</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="mb-2 block text-xs font-bold tracking-wide text-gray-400 uppercase">Support</h4>
+      <ul class="m-0 list-none">
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="https://docs.cryptomator.org/" target="_blank" rel="noopener" data-umami-event="footer-docs">Docs</a>
+        </li>
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="https://community.cryptomator.org/" target="_blank" rel="noopener" data-umami-event="footer-community">Community</a>
+        </li>
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="/de/contact/" data-umami-event="footer-contact">Kontakt</a>
+        </li>
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="/de/withdrawal/" data-umami-event="footer-withdrawal">Widerruf</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="mb-2 block text-xs font-bold tracking-wide text-gray-400 uppercase">Uns folgen</h4>
+      <ul class="m-0 list-none">
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="https://mastodon.online/@cryptomator" target="_blank" rel="noopener me" data-umami-event="footer-mastodon">Mastodon</a>
+        </li>
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="https://linkedin.com/company/skymatic" target="_blank" rel="noopener" data-umami-event="footer-linkedin">LinkedIn</a>
+        </li>
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="/de/feed.xml" rel="alternate" type="application/rss+xml" data-umami-event="footer-rss-feed">RSS-Feed</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="mb-2 block text-xs font-bold tracking-wide text-gray-400 uppercase">Rechtliches</h4>
+      <ul class="m-0 list-none">
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="/de/impressum/" data-umami-event="footer-impressum">Impressum</a>
+        </li>
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="/de/privacy/" data-umami-event="footer-privacy">Datenschutzerklärung</a>
+        </li>
+        <li>
+          <a class="text-white hover:text-secondary hover:no-underline" href="/de/terms/" data-umami-event="footer-terms">AGB</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</footer>
+    <script src="https://umami.skymatic.de/script.js" data-website-id="57a36f3a-bd97-4d8a-9563-0e8d39ddb20c" integrity="sha384-+H+S8+IXyIdeFwBwUTznPUVuSEJt013iJV58K+BGWyDH6mYOXHjf8vcN8xS+4Atg" crossorigin="anonymous" defer></script>
+    <script src="https://umami.skymatic.de/recorder.js" data-website-id="57a36f3a-bd97-4d8a-9563-0e8d39ddb20c" integrity="sha384-ZMYh11D3vombFceQuGRgemQEPEb6juB0gU4GhjYAoRbpZVWQzA2weQ6Ztb5nLavb" crossorigin="anonymous" defer></script>
+    <script integrity="sha384-KbtQCRk+AUqyL1CfqR+KrhlARzEsM5/ABV0BjXLdUnfFnojG8udrn4/MF3lkxEnb" type="text/javascript" src="/_astro/discourse.CMJZy-Bo.js" x-url="https://staging.cryptomator.org/blog/2026/12/17/desktop-1.20.0/" defer></script>
+    <script integrity="sha384-SWuOFToOJfuf8Qear1eguQGyLBflrzB6IgncrrME9xZBkJRv4iGFs8bdaA3qiAxY" type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.DCB802kA.js"></script>
+    
+  </body>
+</html>
