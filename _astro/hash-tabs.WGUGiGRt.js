@@ -1,0 +1,1 @@
+import{t as e}from"./tabs.DM4FVsyU.js";for(let t of document.querySelectorAll(`[data-tabs]`))e(t,t.dataset.tabs);
